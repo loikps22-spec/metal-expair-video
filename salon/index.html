@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a2378">
+<title>Métal Expair – Inscription salon</title>
+<meta name="claude:search" content="Formulaire mobile d'inscription au kiosque du salon de l'habitation pour Métal Expair. Le visiteur entre prénom, nom, courriel, téléphone et le produit qui l'intéresse, coche le consentement et reçoit un code de rabais. Page bleue avec le logo, style formulaire d'inscription ou coupon.">
+<style>
+:root{--nv:#1a2378;--dp:#0b4ea8;--aq:#1d8fe1;--cy:#5cc8f2;--ink:#121417;--mut:#55606a;--line:#cfd8df;--bg:#eef3f7;--err:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;background:#fff;display:flex;flex-direction:column}
+header{padding:18px 20px 14px;text-align:center}
+header img{width:100%;max-width:330px;height:auto;display:block;margin:0 auto}
+.band{background:linear-gradient(135deg,var(--nv),var(--dp) 60%,var(--aq));color:#fff;padding:22px 20px 24px;position:relative;overflow:hidden}
+.band:after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(92,200,242,.18)}
+.band small{display:inline-block;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px}
+.band h1{margin:10px 0 6px;font-size:26px;line-height:1.12;font-weight:900}
+.band p{margin:0;color:#dbe9f7;font-size:15px}
+form,.done{padding:20px 20px 8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 5px}
+label i{font-style:normal;font-weight:500;color:var(--mut)}
+.f{margin-bottom:14px}
+input[type=text],input[type=email],input[type=tel],select{width:100%;font:inherit;font-size:16px;padding:12px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--dp) 50%),linear-gradient(135deg,var(--dp) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 12px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+input:focus,select:focus{outline:none;border-color:var(--aq);box-shadow:0 0 0 3px rgba(29,143,225,.2)}
+.bad{border-color:var(--err)!important}
+.msg{color:var(--err);font-size:13px;margin-top:4px;display:none}
+.bad+.msg{display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;background:#f3f8fc;border:1.5px solid #d6e6f3;border-radius:10px;padding:12px;margin-bottom:10px;font-size:14px;line-height:1.4}
+.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--dp)}
+.chk.bad{border-color:var(--err)}
+.chk span{font-weight:400}.chk span b{color:var(--nv)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{width:100%;font:inherit;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--dp),var(--aq));border:0;border-radius:12px;padding:15px;margin:8px 0 6px;cursor:pointer}
+button[disabled]{opacity:.6}
+details{font-size:13px;color:var(--mut);margin:10px 0 18px}
+details summary{cursor:pointer;color:var(--dp);font-weight:700}
+details p{margin:6px 0}
+.done{text-align:center;display:none}
+.ok{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--dp),var(--aq));color:#fff;font-size:36px;line-height:64px;margin:8px auto 10px}
+.done h2{margin:0 0 6px;font-size:24px;color:var(--nv)}
+.code{display:inline-block;margin:14px 0 4px;padding:12px 18px;border:2px dashed var(--aq);border-radius:12px;font:900 26px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--nv)}
+.rab{background:#f3f8fc;border-radius:12px;padding:14px;margin:16px 0;font-size:15px}
+.rab b{color:var(--nv)}
+.demo{background:#fff4d6;color:#6b4e00;font-size:13px;padding:8px 12px;border-radius:8px;margin-top:10px}
+.err{display:none;background:#fdecea;color:var(--err);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+footer{margin-top:auto;background:var(--nv);color:#b9c6e6;font-size:12px;text-align:center;padding:14px 20px}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="logo.jpg" alt="Métal Expair inc."></header>
+
+  <section class="band">
+    <small>Salon de l'habitation 2027</small>
+    <h1>Inscrivez-vous et obtenez votre rabais du salon</h1>
+    <p>30 secondes, c'est tout. Le rabais s'applique sur la machine ou la pièce de votre choix.</p>
+  </section>
+
+  <form id="f" novalidate>
+    <div class="row">
+      <div class="f"><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" required><div class="msg">Inscrivez votre prénom.</div></div>
+      <div class="f"><label for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="family-name" required><div class="msg">Inscrivez votre nom.</div></div>
+    </div>
+    <div class="f"><label for="courriel">Courriel</label><input type="email" id="courriel" name="courriel" autocomplete="email" inputmode="email" required><div class="msg">Inscrivez un courriel valide.</div></div>
+    <div class="f"><label for="tel">Téléphone</label><input type="tel" id="tel" name="telephone" autocomplete="tel" inputmode="tel" placeholder="819 555-1234" required><div class="msg">Inscrivez un numéro à 10 chiffres.</div></div>
+    <div class="f"><label for="produit">Ce qui vous intéresse <i>(si vous le savez)</i></label>
+      <select id="produit" name="produit">
+        <option value="">Je ne sais pas encore</option>
+        <optgroup label="Aspirateurs centraux">
+          <option>Aspirtech 1500 SE</option>
+          <option>Aspirtech 3000</option>
+          <option>SuperVac 70</option>
+          <option>SuperVac 40</option>
+          <option>Cana-Vac Signature 790</option>
+          <option>Cana-Vac 490</option>
+          <option>Aspirateur central, modèle à choisir</option>
+        </optgroup>
+        <optgroup label="Thermopompes murales">
+          <option>Samsung WindFree</option>
+          <option>Direct Air DIRM4</option>
+          <option>Direct Air DIRH4</option>
+          <option>Thermopompe, modèle à choisir</option>
+        </optgroup>
+        <optgroup label="Autre">
+          <option>Accessoires / boyaux / sacs / filtres</option>
+          <option>Pièce de remplacement</option>
+          <option>Autre</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="f"><label for="precision">Précisions <i>(facultatif : n° de pièce, modèle actuel…)</i></label><input type="text" id="precision" name="precision" maxlength="200"></div>
+
+    <div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+
+    <label class="chk" id="c1w"><input type="checkbox" id="c1" name="consentement_inscription" value="oui">
+      <span>J'accepte que <b>Métal Expair</b> conserve ces renseignements pour confirmer ma présence au salon, appliquer mon rabais et me contacter au sujet de ma demande. <b>(obligatoire)</b></span></label>
+    <label class="chk"><input type="checkbox" id="c2" name="consentement_promo" value="oui">
+      <span>J'accepte aussi de recevoir des offres et nouvelles de Métal Expair par courriel. Je peux me désabonner en tout temps. <i>(facultatif)</i></span></label>
+
+    <button id="go" type="submit">Obtenir mon rabais</button>
+    <div class="err" id="err">L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez, ou montrez ce message à notre équipe au kiosque.</div>
+
+    <details>
+      <summary>Confidentialité</summary>
+      <p>Vos renseignements sont recueillis par Métal Expair inc. seulement pour confirmer votre présence au salon, appliquer votre rabais et répondre à votre demande. Ils ne sont ni vendus ni partagés. Ils sont conservés [DURÉE À DÉFINIR] dans un fichier sécurisé de l'entreprise (Google), qui peut être hébergé à l'extérieur du Québec.</p>
+      <p>Responsable de la protection des renseignements personnels : [NOM À DÉFINIR], [COURRIEL À DÉFINIR]. Vous pouvez demander l'accès, la correction ou la suppression de vos renseignements, ou retirer votre consentement, en écrivant à cette adresse.</p>
+    </details>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <div class="ok">✓</div>
+    <h2 id="dh">Merci, <span id="dn"></span>!</h2>
+    <p id="dp">Votre présence au salon est confirmée.</p>
+    <div class="code" id="dc"></div>
+    <p style="font-size:13px;color:var(--mut);margin:4px 0 0">Votre code de rabais. Faites une capture d'écran.</p>
+    <div class="rab"><b>Votre rabais :</b> [MONTANT ET CONDITIONS À DÉFINIR]<br>Présentez ce code en magasin ou mentionnez-le par téléphone.</div>
+    <div class="demo" id="demo" hidden>Mode aperçu : aucune donnée n'a été transmise à Métal Expair. Pour un vrai test, ouvrir la page en ligne ou le fichier index.html.</div>
+  </section>
+
+  <footer><b>Métal Expair inc.</b> · Aspirateurs centraux et thermopompes</footer>
+</div>
+
+<script>
+// URL de l'application Web Google Apps Script (Déployer > Application Web). Vide = mode aperçu.
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYTSwIaaHyTR78rmO4ic6HifMfd37dKJhKH-NFz4jJI4sm-lmvqPGFcJk6q_U_A2gvSw/exec"; // compte de test de Loik (2026-12-17)
+const EVENEMENT = "Salon de l'habitation 2027";
+
+const f = document.getElementById('f');
+const $ = id => document.getElementById(id);
+
+function code(){
+  const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = '';
+  const r = crypto.getRandomValues(new Uint8Array(4));
+  for (const x of r) s += a[x % a.length];
+  return 'SALON-' + s;
+}
+function chk(el, ok){ el.classList.toggle('bad', !ok); return ok; }
+function valid(){
+  let ok = true;
+  ok = chk($('prenom'), $('prenom').value.trim().length > 0) && ok;
+  ok = chk($('nom'), $('nom').value.trim().length > 0) && ok;
+  ok = chk($('courriel'), /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('courriel').value.trim())) && ok;
+  const d = $('tel').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+  ok = chk($('tel'), d.length === 10) && ok;
+  ok = chk($('c1w'), $('c1').checked) && ok;
+  return ok;
+}
+f.addEventListener('input', e => { if (e.target.classList.contains('bad')) valid(); if (e.target.id==='c1') valid(); });
+
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  $('err').style.display = 'none';
+  if (!valid()) { f.querySelector('.bad')?.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  const c = code();
+  const data = new URLSearchParams(new FormData(f));
+  data.set('code', c);
+  data.set('evenement', EVENEMENT);
+  data.set('consentement_inscription', 'oui');
+  data.set('consentement_promo', $('c2').checked ? 'oui' : 'non');
+  data.set('envoye_le', new Date().toLocaleString('fr-CA', {timeZone:'America/Toronto'}));
+  const btn = $('go'); btn.disabled = true; btn.textContent = 'Envoi…';
+  try {
+    if (SCRIPT_URL) {
+      await fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', body:data});
+    } else {
+      $('demo').hidden = false;
+      $('dh').textContent = 'Aperçu seulement : rien n\'a été envoyé';
+      $('dp').textContent = 'Cette version de démonstration ne transmet pas les inscriptions. Le code ci-dessous est un exemple, il n\'est pas valide.';
+      $('dc').style.opacity = .45;
+    }
+    if (SCRIPT_URL) $('dn').textContent = $('prenom').value.trim();
+    $('dc').textContent = c;
+    f.style.display = 'none';
+    $('done').style.display = 'block';
+    window.scrollTo(0,0);
+  } catch (_) {
+    $('err').style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Obtenir mon rabais';
+  }
+});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
